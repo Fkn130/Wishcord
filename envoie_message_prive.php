@@ -1,21 +1,18 @@
 <?php
 session_start();
+require_once 'bdd.php'; // Centralise ta connexion PDO ici
 
-// 1. Vérifier si l'utilisateur est connecté et si un message a été soumis
-if (isset($_SESSION['pseudo']) && !empty($_POST['message'])) {
-    
-    $pseudo = $_SESSION['pseudo'];
+// 1. Vérifier si l'utilisateur est connecté
+if (isset($_SESSION['id_utili']) && !empty($_POST['message']) && !empty($_POST['destinataire'])) {
+    $id_auteur = $_SESSION['id_utili'];
+    $id_destinataire = (int) $_POST['destinataire'];
     $message = trim($_POST['message']);
 
-    // 2. Connexion à la base de données (Exemple avec PDO)
-    $bdd = new PDO('mysql:host=localhost;dbname=tp_discord;charset=utf8', 'root', '');
-
-    // 3. Insertion du message
-    $req = $bdd->prepare('INSERT INTO messages (pseudo, texte, date_envoi) VALUES (?, ?, NOW())');
-    $req->execute([$pseudo, $message]);
+    //Insertion message prive
+    $req = $bdd->prepare('INSERT INTO Message (message, date_envoi, id_utili, id_utili_1) VALUES (?, NOW(), ?, ?)');
+    $req->execute([$message, $id_auteur, $id_destinataire]);
 }
-
-// 4. Redirection vers la discussion privé
+//Redirection vers la page des messages privés
 header('Location: message_prive.php');
 exit();
 ?>

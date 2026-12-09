@@ -34,21 +34,25 @@ if (file_exists($fichier)) {
 
     <h1>Salon de Discussion</h1>
 
-    <!-- Zone d'affichage des messages -->
     <div id="salon-messages">
         <?php foreach ($messages as $msg): ?>
-            <p>
-                <strong><?php echo htmlspecialchars($msg['pseudo']); ?> :</strong> 
-                <?php echo htmlspecialchars($msg['texte']); ?>
-            </p>
+            <div style="margin-bottom: 10px;">
+                <?php if (!empty($msg['icone'])): ?>
+                    <img src="<?= htmlspecialchars($msg['icone']) ?>" alt="icone" width="24" height="24" style="vertical-align: middle;">
+                <?php endif; ?>
+                <strong><?= htmlspecialchars($msg['identifiant']) ?></strong>
+                <small>(<?= htmlspecialchars($msg['date_envoi']) ?>)</small> :<br>
+                <span><?= htmlspecialchars($msg['message']) ?></span>
+            </div>
         <?php endforeach; ?>
     </div>
 
-    <br><br>
+    <hr>
 
-    <!-- Formulaire d'envoi -->
+    <!-- Formulaire d'envoi dans le salon -->
     <form action="envoie_message.php" method="POST">
-        <label><?php echo htmlspecialchars($pseudo_connecte); ?> :</label>
+        <input type="hidden" name="id_salon" value="<?= $id_salon ?>">
+        <label><?= htmlspecialchars($pseudo_connecte) ?> :</label>
         <input type="text" name="message" placeholder="Tapez votre message ici..." required />
         <button type="submit">Envoyer</button>
     </form>

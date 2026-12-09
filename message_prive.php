@@ -28,71 +28,44 @@ $messages_prives = file_exists($fichier_mp) ? json_decode(file_get_contents($fic
     <h1>Messages Privés</h1>
     <p>Connecté en tant que : <strong><?php echo htmlspecialchars($pseudo_connecte); ?></strong></p>
 
-    <!-- Zone d'affichage des messages privés reçus et envoyés -->
     <div id="mp-box">
-        <h3>Vos discussions :</h3>
-        <?php foreach ($messages_prives as $mp): ?>
-            <?php 
-            // N'afficher que les messages qui concernent l'utilisateur connecté
-            if ($mp['expediteur'] === $pseudo_connecte || $mp['destinataire'] === $pseudo_connecte): 
-            ?>
+        <h3>Vos discussions chiffrées :</h3>
+        <?php if (empty($messages_prives)): ?>
+            <p>Aucun message privé pour le moment.</p>
+        <?php else: ?>
+            <?php foreach ($messages_prives as $mp): ?>
+                <?php
+                // Recomposer la clé partagée entre l'expéditeur et le destinataire pour déchiffrer
+                $cleExp = $clesPubliques[$mp['id_utili']] ?? '';
+                $cleDest = $clesPubliques[$mp['id_utili_1']] ?? '';
+                $clePartagee = genererClePartagee($cleExp, $cleDest);
+                $texteClair = dechiffrerMessage($mp['contenu_chiffre'], $clePartagee);
+                ?>
                 <p>
-                    <strong>[De <?php echo htmlspecialchars($mp['expediteur']); ?> à <?php echo htmlspecialchars($mp['destinataire']); ?>] :</strong> 
-                    <?php echo htmlspecialchars($mp['texte']); ?>
+                    <small>[<?= htmlspecialchars($mp['date_envoi']) ?>]</small>
+                    <strong>[De <?= htmlspecialchars($mp['nom_expediteur']) ?> à <?= htmlspecialchars($mp['nom_destinataire']) ?>] :</strong>
+                    <?= htmlspecialchars($texteClair) ?>
                 </p>
-            <?php endif; ?>
-        <?php endforeach; ?>
+            <?php endforeach; ?>
+        <?php endif; ?>
     </div>
 
-    <br>
     <hr>
-    <br>
 
-    <!-- Formulaire d'envoi de message privé -->
-    <form action="envoie_message.php" method="POST">
-        <label for="destinataire">Envoyer à :</label>
+    <!-- Formulaire unique d'envoi et de réponse -->
+    <form action="envoie_message_prive.php" method="POST">
+        <label for="destinataire">Envoyer / Répondre à :</label>
         <select name="destinataire" id="destinataire" required>
             <option value="">-- Choisir un utilisateur --</option>
             <?php foreach ($utilisateurs as $user): ?>
-                <?php if ($user['identifiant'] !== $pseudo_connecte): ?>
-                    <option value="<?php echo htmlspecialchars($user['identifiant']); ?>">
-                        <?php echo htmlspecialchars($user['identifiant']); ?>
-                    </option>
-                <?php endif; ?>
+                <option value="<?= $user['id_utili'] ?>">
+                    <?= htmlspecialchars($user['identifiant']) ?>
+                </option>
             <?php endforeach; ?>
         </select>
-        <br>
-        <br>
-
+        <br><br>
         <input type="text" name="message" placeholder="Votre message privé..." required />
-        <br>
-        <button type="submit">Envoyer un message</button>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-
-        <!-- Formulaire de réponse des messages privés -->
-        <form action="repon_message_priv.php" method="POST">
-        <label for="destinataire">Envoyer à :</label>
-        <select name="destinataire" id="destinataire" required>
-            <option value="">-- Choisir un utilisateur --</option>
-            <?php foreach ($utilisateurs as $user): ?>
-                <?php if ($user['identifiant'] !== $pseudo_connecte): ?>
-                    <option value="<?php echo htmlspecialchars($user['identifiant']); ?>">
-                        <?php echo htmlspecialchars($user['identifiant']); ?>
-                    </option>
-                <?php endif; ?>
-            <?php endforeach; ?>
-        </select>
-        <br>
-        <br>
-
-        <input type="text" name="message" placeholder="Votre réponse ..." required />
-        <br>
-        <button type="submit">Envoyer un message</button>
+        <button type="submit">Envoyer</button>
     </form>
 </body>
 </html>
