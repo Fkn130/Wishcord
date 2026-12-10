@@ -9,5 +9,4 @@ try {
 } catch (PDOException $e) {
     die("Erreur : " . $e->getMessage());
 }
-// ilias il aime les bite
 ?>

@@ -30,6 +30,7 @@ $messages_prives = $req->fetchAll();
 <html lang="fr-FR">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="../styles/styles.css">
     <title>Discord de Wish</title>
 </head>
 <body>
