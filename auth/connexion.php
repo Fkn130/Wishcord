@@ -26,11 +26,6 @@ if ($bouton == 1) {
     // creation de compte
     $identifiant = trim($_POST['identifiant'] ?? '');
 
-    if ($identifiant === '' || $email === '' || $password === '') {
-        header('Location: page_connexion.php?erreur=champs');
-        exit();
-    }
-
     $req = $pdo->prepare('SELECT COUNT(*) FROM Utilisateur WHERE mail = ? OR identifiant = ?');
     $req->execute([$email, $identifiant]);
     if ($req->fetchColumn() > 0) {
