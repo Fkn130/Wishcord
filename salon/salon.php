@@ -9,4 +9,7 @@ $pseudo_connecte = $payload['pseudo'];
 
      require_once '../includes/nav.php';
 
-
+$req = $pdo->prepare('SELECT s.id_salon, s.nom FROM Salon s
+INNER JOIN Utilisateur u ON s.id_salon = u.id_salon
+WHERE u.id_utili = ?
+ORDER BY s.nom');

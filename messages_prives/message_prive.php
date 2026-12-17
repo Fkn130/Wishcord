@@ -48,7 +48,7 @@ $messages_prives = $req->fetchAll();
 
 
     <form action="send_mp.php" method="POST">
-        <label for="destinataire">envoyer a</label>
+        <label for="destinataire">envoyer à</label>
         <select name="destinataire" id="destinataire" required>
             <option value="">choisir un utilisateur UwU</option>
             <?php foreach ($utilisateurs as $user): ?>
