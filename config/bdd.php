@@ -4,7 +4,9 @@ $user = "root";
 $pwd = "";
 $schema = "wishcord";
 
-
-    $pdo = new PDO("mysql:host=$host;dbname=$schema;charset=utf8mb4", $user, $pwd)
-
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$schema;charset=utf8mb4", $user, $pwd);
+} catch (PDOException $e) {
+    die("Erreur : " . $e->getMessage());
+}
 ?>
