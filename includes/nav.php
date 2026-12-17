@@ -1,7 +1,6 @@
 <nav>
     <ul>
-        <a href="../index.php">Accueil</a>
-        <?php if (isset($_SESSION['id_utili'])): ?>
+        <?php if (isset($_COOKIE['tokenJWT'])): ?>
             <a href="../salon/salon.php">Salon</a>
             <a href="../messages_prives/message_prive.php">Messages privés</a>
             <a href="../auth/deconnexion.php">Déconnexion</a>
