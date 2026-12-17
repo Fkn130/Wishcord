@@ -1,24 +1,31 @@
 /*======== Général ========*/
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
-
 :root {
-    --nuit:          #090b1c;
-    --nuit-haut:     #0f1230;
-    --indigo:        #171a3d;
-    --indigo-clair:  #1f2350;
-    --violet:        #8b6cf0;
-    --violet-vif:    #a68bff;
-    --violet-doux:   rgba(139, 108, 240, 0.16);
-    --lavande:       #e9e6fb;
-    --brume:         #9b98c4;
-    --bordure:       rgba(166, 139, 255, 0.18);
+    /* Couleurs du coucher de soleil */
+    --orange:        #b8652e;
+    --orange-fonce:  #9a4f22;
+    --citron:        #e5e0b3;
+    --creme:         #f6efd2;
+    --rose-clair:    #c38dc1;
+    --rose-poudre:   #e9c1d3;
+    --fuchsia:       #e647c1;
+
+    /* Cartes sombres (prune) pour bien ressortir sur le fond clair */
+    --prune:         #2a1a3d;
+    --prune-clair:   #3a2552;
+    --indigo:        #3b2a8c;
+    --indigo-fonce:  #2a1a68;
+
+    /* Textes */
+    --encre:         #3b2340;   /* texte sur fond clair */
+    --texte-carte:   #000000;   /* texte sur carte clair */
+    --brume:         #c9bddc;   /* texte secondaire sur carte */
+    --bordure:       rgba(255, 255, 255, 0.14);
 
     --police-titre:  'Fraunces', Georgia, 'Times New Roman', serif;
     --police-texte:  'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
     --rayon:         14px;
-    --ombre:         0 18px 50px -20px rgba(0, 0, 0, 0.75);
+    --ombre:         0 24px 60px -24px rgba(60, 20, 50, 0.55);
 }
 
 *,
@@ -28,7 +35,7 @@
 }
 
 html {
-    background: var(--nuit);
+    background: #fff8f6;
 }
 
 body {
@@ -38,11 +45,15 @@ body {
     font-family: var(--police-texte);
     font-size: 1rem;
     line-height: 1.65;
-    color: var(--lavande);
+    color: var(--encre);
     background:
-        radial-gradient(ellipse 70% 45% at 85% -5%, rgba(139, 108, 240, 0.28), transparent 70%),
-        radial-gradient(ellipse 55% 40% at 0% 100%, rgba(88, 70, 190, 0.20), transparent 70%),
-        linear-gradient(180deg, var(--nuit-haut) 0%, var(--nuit) 60%);
+        linear-gradient(180deg,
+            #b8652e 1%,
+            #c98d5e 9%,
+            #e0d2ac 18%,
+            #e6c3bf 59%,
+            #e9c1d3 89%,
+            #f6e3ea 108%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
 }
@@ -54,7 +65,7 @@ body > * {
 }
 
 ::selection {
-    background: var(--violet);
+    background: var(--fuchsia);
     color: #fff;
 }
 
@@ -63,46 +74,46 @@ h1, h2, h3 {
     font-family: var(--police-titre);
     font-weight: 600;
     line-height: 1.2;
-    color: #fff;
+    color: var(--encre);
     letter-spacing: -0.01em;
 }
 
 h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 2.5rem auto 0.75rem; }
 h2 { font-size: 1.6rem; margin: 2rem auto 0.75rem; }
-h3 { font-size: 1.2rem; margin: 0 0 1rem; color: var(--violet-vif); }
+h3 { font-size: 1.2rem; margin: 0 0 1rem; color: var(--rose-poudre); }
 
 p {
     margin: 0 auto 0.9rem;
-    color: var(--lavande);
+    color: var(--encre);
 }
 
 strong {
     font-weight: 600;
-    color: var(--violet-vif);
+    color: var(--orange-fonce);
 }
 
 a {
-    color: var(--violet-vif);
+    color: var(--orange-fonce);
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 a:hover {
-    color: #fff;
+    color: var(--fuchsia);
 }
 
 hr {
     border: 0;
     height: 1px;
     margin: 2rem auto;
-    background: linear-gradient(90deg, transparent, var(--bordure), transparent);
+    background: linear-gradient(90deg, transparent, transparent, transparent);
 }
 
 /* Formulaires (communs à toutes les pages) */
 form {
     padding: 2rem;
     margin-top: 1.5rem;
-    background: linear-gradient(160deg, rgba(31, 35, 80, 0.75), rgba(23, 26, 61, 0.75));
+    background: transparent;
     border: 1px solid var(--bordure);
     border-radius: var(--rayon);
     box-shadow: var(--ombre);
@@ -113,7 +124,7 @@ label {
     margin-bottom: 0.4rem;
     font-size: 0.92rem;
     font-weight: 500;
-    color: var(--brume);
+    color: var(--texte-carte);
 }
 
 input[type="text"],
@@ -124,33 +135,29 @@ select {
     padding: 0.75rem 1rem;
     margin-bottom: 1.1rem;
     font: inherit;
-    color: var(--lavande);
-    background: rgba(9, 11, 28, 0.65);
+    color: var(--texte-carte);
+    background: transparent;
     border: 1px solid var(--bordure);
     border-radius: 10px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 input::placeholder {
-    color: rgba(155, 152, 196, 0.55);
+    color: rgba(0, 0, 0, 0.5);
 }
 
 input:hover,
 select:hover {
-    border-color: rgba(166, 139, 255, 0.4);
+    border-color: rgba(0, 0, 0, 0.5);
 }
 
 input:focus,
 select:focus,
 button:focus-visible {
     outline: none;
-    border-color: var(--violet-vif);
-    box-shadow: 0 0 0 3px var(--violet-doux);
 }
 
 select option {
-    background: var(--indigo);
-    color: var(--lavande);
+    color: var(--texte-carte);
 }
 
 /* Boutons */
@@ -160,16 +167,9 @@ button {
     font-weight: 600;
     color: #fff;
     cursor: pointer;
-    background: linear-gradient(135deg, #8b6cf0, #6a4fd6);
-    border: 0;
+    background: transparent;
+    border: 1px solid transparent;
     border-radius: 10px;
-    box-shadow: 0 8px 22px -10px rgba(139, 108, 240, 0.8);
-    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
-}
-
-button:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 12px 26px -10px rgba(166, 139, 255, 0.9);
 }
 
 button:active {
@@ -191,15 +191,12 @@ button:active {
 
 /* Le bouton "crée un compte" est secondaire */
 .login button[value="2"] {
-    color: var(--violet-vif);
     background: transparent;
-    border: 1px solid var(--bordure);
+    border-color: var(--bordure);
     box-shadow: none;
 }
 
 .login button[value="2"]:hover {
-    background: var(--violet-doux);
-    border-color: var(--violet-vif);
     filter: none;
 }
 
@@ -212,14 +209,14 @@ button:active {
 
 nav,
 header {
-    max-width: 100%;
+    max-width: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem 1.5rem;
     margin: 0 -1.5rem;
     padding: 1rem 1.5rem;
-    background: rgba(9, 11, 28, 0.72);
+    background: transparent;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--bordure);
@@ -251,7 +248,7 @@ nav a::after {
     bottom: -2px;
     width: 100%;
     height: 1px;
-    background: var(--violet-vif);
+    background: var(--citron);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.25s ease;
@@ -260,7 +257,7 @@ nav a::after {
 nav a:hover,
 nav a[aria-current="page"],
 nav a.active {
-    color: #fff;
+    color: var(--creme);
 }
 
 nav a:hover::after,
@@ -277,21 +274,26 @@ nav a.active::after {
     overflow-y: auto;
     margin-top: 1.5rem;
     padding: 1.5rem;
-    background: rgba(15, 18, 48, 0.7);
+    background: rgba(42, 26, 61, 0.92);
     border: 1px solid var(--bordure);
     border-radius: var(--rayon);
     box-shadow: var(--ombre);
     scrollbar-width: thin;
-    scrollbar-color: var(--violet) transparent;
+    scrollbar-color: var(--rose-clair) transparent;
 }
 
 #mp-box p {
     padding: 0.7rem 1rem;
     margin: 0 0 0.6rem;
-    background: var(--indigo);
-    border-left: 3px solid var(--violet);
+    color: var(--texte-carte);
+    background: var(--prune-clair);
+    border-left: 3px solid var(--fuchsia);
     border-radius: 0 10px 10px 0;
     overflow-wrap: anywhere;
+}
+
+#mp-box strong {
+    color: var(--rose-poudre);
 }
 
 #mp-box p:last-child {
@@ -318,22 +320,28 @@ form[action="send_mp.php"] button {
     overflow-y: auto;
     margin-top: 1.5rem;
     padding: 1.5rem;
-    background: rgba(15, 18, 48, 0.7);
+    background: rgba(42, 26, 61, 0.92);
     border: 1px solid var(--bordure);
     border-radius: var(--rayon);
     box-shadow: var(--ombre);
     scrollbar-width: thin;
-    scrollbar-color: var(--violet) transparent;
+    scrollbar-color: var(--rose-clair) transparent;
 }
 
 #salon-box p,
 .messages p {
     padding: 0.7rem 1rem;
     margin: 0 0 0.6rem;
-    background: var(--indigo);
-    border-left: 3px solid var(--violet);
+    color: var(--texte-carte);
+    background: var(--prune-clair);
+    border-left: 3px solid var(--fuchsia);
     border-radius: 0 10px 10px 0;
     overflow-wrap: anywhere;
+}
+
+#salon-box strong,
+.messages strong {
+    color: var(--rose-poudre);
 }
 
 #salon-box p:last-child,
