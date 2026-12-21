@@ -1,0 +1,388 @@
+/*======== Général ========*/
+:root {
+    /* Couleurs du coucher de soleil */
+    --orange:        #b8652e;
+    --orange-fonce:  #9a4f22;
+    --citron:        #e5e0b3;
+    --creme:         #f6efd2;
+    --rose-clair:    #c38dc1;
+    --rose-poudre:   #e9c1d3;
+    --fuchsia:       #e647c1;
+
+    /* Cartes sombres (prune) pour bien ressortir sur le fond clair */
+    --prune:         #2a1a3d;
+    --prune-clair:   #3a2552;
+    --indigo:        #3b2a8c;
+    --indigo-fonce:  #2a1a68;
+
+    /* Textes */
+    --encre:         #3b2340;   /* texte sur fond clair */
+    --texte-carte:   #000000;   /* texte sur carte clair */
+    --brume:         #c9bddc;   /* texte secondaire sur carte */
+    --bordure:       rgba(255, 255, 255, 0.14);
+
+    --police-titre:  'Fraunces', Georgia, 'Times New Roman', serif;
+    --police-texte:  'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+    --rayon:         14px;
+    --ombre:         0 24px 60px -24px rgba(60, 20, 50, 0.55);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: #fff8f6;
+}
+
+body {
+    margin: 0;
+    padding: 0 1.5rem 4rem;
+    min-height: 100vh;
+    font-family: var(--police-texte);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--encre);
+    background:
+        linear-gradient(180deg,
+            #b8652e 1%,
+            #c98d5e 9%,
+            #e0d2ac 18%,
+            #e6c3bf 59%,
+            #e9c1d3 89%,
+            #f6e3ea 108%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+}
+
+body > * {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+::selection {
+    background: var(--fuchsia);
+    color: #fff;
+}
+
+/* Titres et texte */
+h1, h2, h3 {
+    font-family: var(--police-titre);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--encre);
+    letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 2.5rem auto 0.75rem; }
+h2 { font-size: 1.6rem; margin: 2rem auto 0.75rem; }
+h3 { font-size: 1.2rem; margin: 0 0 1rem; color: var(--rose-poudre); }
+
+p {
+    margin: 0 auto 0.9rem;
+    color: var(--encre);
+}
+
+strong {
+    font-weight: 600;
+    color: var(--orange-fonce);
+}
+
+a {
+    color: var(--orange-fonce);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--fuchsia);
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    margin: 2rem auto;
+    background: linear-gradient(90deg, transparent, transparent, transparent);
+}
+
+/* Formulaires (communs à toutes les pages) */
+form {
+    padding: 2rem;
+    margin-top: 1.5rem;
+    background: transparent;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+}
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--texte-carte);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.1rem;
+    font: inherit;
+    color: var(--texte-carte);
+    background: transparent;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+}
+
+input::placeholder {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+input:hover,
+select:hover {
+    border-color: rgba(0, 0, 0, 0.5);
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+    outline: none;
+}
+
+select option {
+    color: var(--texte-carte);
+}
+
+/* Boutons */
+button {
+    padding: 0.75rem 1.5rem;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+
+/*======== Page Connexion ========*/
+
+.login {
+    max-width: 440px;
+    margin: 4rem auto 0;
+}
+
+.login button {
+    width: 100%;
+    margin-top: 0.4rem;
+}
+
+/* Le bouton "crée un compte" est secondaire */
+.login button[value="2"] {
+    background: transparent;
+    border-color: var(--bordure);
+    box-shadow: none;
+}
+
+.login button[value="2"]:hover {
+    filter: none;
+}
+
+.login br {
+    display: none;
+}
+
+
+/*======== Nav ========*/
+
+nav,
+header {
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.5rem;
+    margin: 0 -1.5rem;
+    padding: 1rem 1.5rem;
+    background: transparent;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--bordure);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    position: relative;
+    padding: 0.25rem 0;
+    font-weight: 500;
+    color: var(--brume);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: var(--citron);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+nav a:hover,
+nav a[aria-current="page"],
+nav a.active {
+    color: var(--creme);
+}
+
+nav a:hover::after,
+nav a[aria-current="page"]::after,
+nav a.active::after {
+    transform: scaleX(1);
+}
+
+
+/*======== Messages Privés ========*/
+
+#mp-box {
+    max-height: 420px;
+    overflow-y: auto;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(42, 26, 61, 0.92);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    scrollbar-width: thin;
+    scrollbar-color: var(--rose-clair) transparent;
+}
+
+#mp-box p {
+    padding: 0.7rem 1rem;
+    margin: 0 0 0.6rem;
+    color: var(--texte-carte);
+    background: var(--prune-clair);
+    border-left: 3px solid var(--fuchsia);
+    border-radius: 0 10px 10px 0;
+    overflow-wrap: anywhere;
+}
+
+#mp-box strong {
+    color: var(--rose-poudre);
+}
+
+#mp-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* Champ message + bouton envoyer sur une ligne */
+form[action="send_mp.php"] input[type="text"] {
+    width: calc(100% - 7.5rem);
+    margin-bottom: 0;
+}
+
+form[action="send_mp.php"] button {
+    width: 6.5rem;
+    margin-left: 0.5rem;
+}
+
+
+/*======== Salon ========*/
+
+#salon-box,
+.messages {
+    max-height: 420px;
+    overflow-y: auto;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(42, 26, 61, 0.92);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    scrollbar-width: thin;
+    scrollbar-color: var(--rose-clair) transparent;
+}
+
+#salon-box p,
+.messages p {
+    padding: 0.7rem 1rem;
+    margin: 0 0 0.6rem;
+    color: var(--texte-carte);
+    background: var(--prune-clair);
+    border-left: 3px solid var(--fuchsia);
+    border-radius: 0 10px 10px 0;
+    overflow-wrap: anywhere;
+}
+
+#salon-box strong,
+.messages strong {
+    color: var(--rose-poudre);
+}
+
+#salon-box p:last-child,
+.messages p:last-child {
+    margin-bottom: 0;
+}
+
+
+/*======== Mobile ========*/
+
+@media (max-width: 520px) {
+    body {
+        padding: 0 1rem 3rem;
+    }
+
+    nav,
+    header {
+        margin: 0 -1rem;
+        padding: 0.9rem 1rem;
+    }
+
+    form {
+        padding: 1.4rem;
+    }
+
+    form[action="send_mp.php"] input[type="text"],
+    form[action="send_mp.php"] button {
+        width: 100%;
+        margin: 0;
+    }
+
+    form[action="send_mp.php"] button {
+        margin-top: 0.75rem;
+    }
+}
+
+
+/*======== Accessibilité ========*/
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

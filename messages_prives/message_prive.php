@@ -1,22 +1,17 @@
 <?php
-session_start();
 require_once '../config/bdd.php';
+require_once '../includes/token.php';
 
-// 1. Vérifier si l'utilisateur est bien connecté
-if (!isset($_SESSION['id_utili'])) {
-    header('Location: ../auth/page_connexion.php');
-    exit();
-}
+$payload         = verif_token();
+$id_utili        = $payload['id_utili'];
+$pseudo_connecte = $payload['pseudo'];
 
-$id_utili        = $_SESSION['id_utili'];
-$pseudo_connecte = $_SESSION['pseudo'] ?? '';
 
-// choisire le destinataire
 $req = $pdo->prepare('SELECT id_utili, identifiant FROM Utilisateur WHERE id_utili != ?');
 $req->execute([$id_utili]);
 $utilisateurs = $req->fetchAll();
 
-// envoie des messages
+
 $req = $pdo->prepare('SELECT e.identifiant AS expediteur, d.identifiant AS destinataire, m.contenu AS texte
                       FROM Message m
                       JOIN Utilisateur e ON e.id_utili = m.id_expediteur
@@ -30,21 +25,21 @@ $messages_prives = $req->fetchAll();
 <html lang="fr-FR">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="../styles/styles.css">
     <title>Discord de Wish</title>
+    <link rel="stylesheet" href="../css/page.css">
 </head>
 <body>
     <?php require_once '../includes/nav.php'; ?>
 
-    <h1>Messages privé</h1>
-    <p>user :  <strong><?php echo htmlspecialchars($pseudo_connecte); ?></strong></p>
+    <h1>Messages Privés</h1>
+    <p>Connecté en tant que : <strong><?php echo htmlspecialchars($pseudo_connecte); ?></strong></p>
 
-    <!-- affichager les messages -->
+
     <div id="mp-box">
-        <h3>message :</h3>
+        <h3>Vos discussions :</h3>
         <?php foreach ($messages_prives as $mp): ?>
             <p>
-                <strong>De <?php echo htmlspecialchars($mp['expediteur']); ?> <strong>
+                <strong>[De <?php echo htmlspecialchars($mp['expediteur']); ?> à <?php echo htmlspecialchars($mp['destinataire']); ?>] :</strong>
                 <?php echo htmlspecialchars($mp['texte']); ?>
             </p>
         <?php endforeach; ?>
@@ -52,11 +47,11 @@ $messages_prives = $req->fetchAll();
 
     <br><hr><br>
 
-    <!-- Formulaire d'envoi de message privé -->
+
     <form action="send_mp.php" method="POST">
-        <label for="destinataire">choisir la personne UwU </label>
+        <label for="destinataire">envoyer à</label>
         <select name="destinataire" id="destinataire" required>
-            <option value="">utilisateur</option>
+            <option value="">choisir un utilisateur UwU</option>
             <?php foreach ($utilisateurs as $user): ?>
                 <option value="<?php echo $user['id_utili']; ?>">
                     <?php echo htmlspecialchars($user['identifiant']); ?>
@@ -66,8 +61,8 @@ $messages_prives = $req->fetchAll();
 
         <br><br>
 
-        <input type="text" name="message" placeholder="message..." required />
-        <button type="submit">Envoyer</button>
+        <input type="text" name="message" placeholder="Votre message privé..." required />
+        <button type="submit">envoyer</button>
     </form>
 </body>
 </html>

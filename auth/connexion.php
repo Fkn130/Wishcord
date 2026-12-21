@@ -1,45 +1,51 @@
 <?php
-session_start();
 require_once '../config/bdd.php';
+require_once '../includes/token.php';
 
 $bouton   = $_POST['connect'] ?? '';
 $email    = trim($_POST['email'] ?? '');
 $password = $_POST['mdp'] ?? '';
 
 if ($bouton == 1) {
-    //connexion
-    $req = $pdo->prepare('SELECT id_utili, identifiant, mdp_hash FROM Utilisateur WHERE mail = ?');
-    $req->execute([$email]);
+    // ---- SE CONNECTER ----
+    // Permet la connexion avec l'adresse e-mail OU l'identifiant (si le champ contient l'un ou l'autre)
+    $req = $pdo->prepare('SELECT id_utili, identifiant, mdp_hash FROM Utilisateur WHERE mail = ? OR identifiant = ?');
+    $req->execute([$email, $email]);
     $user = $req->fetch();
 
     if ($user && password_verify($password, $user['mdp_hash'])) {
-        session_regenerate_id(true);
-        $_SESSION['id_utili'] = $user['id_utili'];
-        $_SESSION['pseudo']   = $user['identifiant'];
-        header('Location: ../messages_prives/message_prive.php');
-    } else {
-        header('Location: page_connexion.php?erreur=connexion');
-    }
-    exit();
-
-} else {
-    // creation de compte
-    $identifiant = trim($_POST['identifiant'] ?? '');
-
-    $req = $pdo->prepare('SELECT COUNT(*) FROM Utilisateur WHERE mail = ? OR identifiant = ?');
-    $req->execute([$email, $identifiant]);
-    if ($req->fetchColumn() > 0) {
-        header('Location: page_connexion.php?erreur=deja_pris');
+        create_Token($user['id_utili'], $user['identifiant']);
+        header('Location: ../messages_prives/send_mp.php');
         exit();
     }
 
+    echo 'Identifiant/e-mail ou mot de passe incorrect.';
+    exit;
+
+} else {
+    // ---- CRÉATION DE COMPTE ----
+    $identifiant = trim($_POST['identifiant'] ?? '');
+
+    // 1. Vérifier que le pseudo n'est pas vide
+    if ($identifiant === '') {
+        echo 'Veuillez saisir un pseudo.';
+        exit;
+    }
+
+    // 2. Vérifier si l'email ou l'identifiant est déjà pris
+    $req = $pdo->prepare('SELECT id_utili FROM Utilisateur WHERE mail = ? OR identifiant = ?');
+    $req->execute([$email, $identifiant]);
+    if ($req->fetch()) {
+        echo 'Ce pseudo ou cette adresse e-mail est déjà utilisé.';
+        exit;
+    }
+
+    // 3. Créer le compte
     $req = $pdo->prepare('INSERT INTO Utilisateur (identifiant, mail, mdp_hash) VALUES (?, ?, ?)');
     $req->execute([$identifiant, $email, password_hash($password, PASSWORD_DEFAULT)]);
 
-    session_regenerate_id(true);
-    $_SESSION['id_utili'] = $pdo->lastInsertId();
-    $_SESSION['pseudo']   = $identifiant;
-    header('Location: ../messages_prives/message_prive.php');
+    create_Token($pdo->lastInsertId(), $identifiant);
+    header('Location: ../messages_prives/send_mp.php');
     exit();
 }
 ?>
