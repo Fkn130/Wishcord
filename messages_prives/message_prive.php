@@ -1,7 +1,6 @@
 <?php
-require_once '../config/bdd.php';
+/*require_once '../config/bdd.php';
 require_once '../includes/token.php';
-
 $payload         = verif_token();
 $id_utili        = $payload['id_utili'];
 $pseudo_connecte = $payload['pseudo'];
@@ -19,7 +18,7 @@ $req = $pdo->prepare('SELECT e.identifiant AS expediteur, d.identifiant AS desti
                       WHERE m.id_expediteur = ? OR m.id_destinataire = ?
                       ORDER BY m.date_envoi');
 $req->execute([$id_utili, $id_utili]);
-$messages_prives = $req->fetchAll();
+$messages_prives = $req->fetchAll();*/
 ?>
 <!DOCTYPE html>
 <html lang="fr-FR">
