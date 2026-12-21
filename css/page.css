@@ -274,30 +274,39 @@ nav a.active::after {
     overflow-y: auto;
     margin-top: 1.5rem;
     padding: 1.5rem;
-    background: rgba(42, 26, 61, 0.92);
-    border: 1px solid var(--bordure);
+    background: var(--creme);
+    border: 1px solid rgba(154, 79, 34, 0.25);
     border-radius: var(--rayon);
     box-shadow: var(--ombre);
     scrollbar-width: thin;
     scrollbar-color: var(--rose-clair) transparent;
 }
 
+#mp-box h3 {
+    color: var(--encre);
+}
+
 #mp-box p {
     padding: 0.7rem 1rem;
     margin: 0 0 0.6rem;
-    color: var(--texte-carte);
-    background: var(--prune-clair);
-    border-left: 3px solid var(--fuchsia);
+    color: var(--encre);
+    background: #fff8f6;
+    border-left: 3px solid var(--orange);
     border-radius: 0 10px 10px 0;
     overflow-wrap: anywhere;
 }
 
 #mp-box strong {
-    color: var(--rose-poudre);
+    color: var(--orange-fonce);
 }
 
 #mp-box p:last-child {
     margin-bottom: 0;
+}
+
+/* Bouton envoyer visible sur le fond clair */
+form[action="send_mp.php"] button {
+    background: var(--orange-fonce);
 }
 
 /* Champ message + bouton envoyer sur une ligne */
