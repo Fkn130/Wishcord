@@ -27,7 +27,7 @@ $messages_prives = $req->fetchAll();
     <title>Discord de Wish</title>
     <link rel="stylesheet" href="../css/page.css">
 </head>
-<body>
+<body class="page-mp">
     <?php require_once '../includes/nav.php'; ?>
 
     <h1>Messages Privés</h1>

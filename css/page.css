@@ -267,46 +267,91 @@ nav a.active::after {
 }
 
 
-/*======== Messages Privés ========*/
+/*======== Messages Privés ========
+======== Ambiance lever de soleil========*/
 
+body.page-mp {
+    background:
+        linear-gradient(180deg,
+            #a9c4e8 0%,     /* ciel bleu pâle */
+            #cdb8e6 25%,    /* lilas */
+            #f4b8c8 55%,    /* rose */
+            #fbd5a5 80%,    /* pêche */
+            #ffe9a8 100%);  /* soleil à l'horizon */
+    background-attachment: fixed;
+}
+
+/* Le haut est clair : la nav doit être foncée pour rester lisible */
+body.page-mp nav a {
+    color: var(--encre);
+}
+
+body.page-mp nav a:hover,
+body.page-mp nav a.active,
+body.page-mp nav a[aria-current="page"] {
+    color: var(--orange-fonce);
+}
+
+body.page-mp nav a::after {
+    background: var(--orange-fonce);
+}
+
+/* Boîte de discussion : verre dépoli */
 #mp-box {
     max-height: 420px;
     overflow-y: auto;
     margin-top: 1.5rem;
     padding: 1.5rem;
-    background: var(--creme);
-    border: 1px solid rgba(154, 79, 34, 0.25);
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
     border-radius: var(--rayon);
-    box-shadow: var(--ombre);
+    box-shadow: 0 20px 50px -25px rgba(59, 42, 140, 0.45);
     scrollbar-width: thin;
     scrollbar-color: var(--rose-clair) transparent;
 }
 
 #mp-box h3 {
-    color: var(--encre);
+    color: var(--indigo);
 }
 
 #mp-box p {
     padding: 0.7rem 1rem;
     margin: 0 0 0.6rem;
     color: var(--encre);
-    background: #fff8f6;
-    border-left: 3px solid var(--orange);
+    background: rgba(255, 255, 255, 0.8);
+    border-left: 3px solid var(--indigo);
     border-radius: 0 10px 10px 0;
     overflow-wrap: anywhere;
 }
 
 #mp-box strong {
-    color: var(--orange-fonce);
+    color: var(--indigo);
 }
 
 #mp-box p:last-child {
     margin-bottom: 0;
 }
 
-/* Bouton envoyer visible sur le fond clair */
-form[action="send_mp.php"] button {
-    background: var(--orange-fonce);
+/* Formulaire d'envoi : même verre dépoli que la boîte */
+form[action="send_mp.php"] {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 20px 50px -25px rgba(59, 42, 140, 0.45);
+}
+
+form[action="send_mp.php"] input[type="text"],
+form[action="send_mp.php"] select {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(59, 42, 140, 0.25);
+}
+
+form[action="send_mp.php"] input:focus,
+form[action="send_mp.php"] select:focus {
+    border-color: var(--indigo);
 }
 
 /* Champ message + bouton envoyer sur une ligne */
@@ -318,8 +363,12 @@ form[action="send_mp.php"] input[type="text"] {
 form[action="send_mp.php"] button {
     width: 6.5rem;
     margin-left: 0.5rem;
+    background: var(--indigo);
 }
 
+form[action="send_mp.php"] button:hover {
+    background: var(--indigo-fonce);
+}
 
 /*======== Salon ========*/
 
